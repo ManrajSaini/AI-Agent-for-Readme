@@ -13,7 +13,6 @@ def log_creation(messages: dict):
     current_time = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
 
     # Initialize token counters
-    token_usage = 0
     input_tokens_sum = 0
     output_tokens_sum = 0
 
@@ -25,10 +24,27 @@ def log_creation(messages: dict):
         m_dict = m.dict()
         temp_log += json.dumps(m_dict, indent=2) + "\n"
 
-        if 'response_metadata' in m.__dict__:
-            token_usage = m.response_metadata.get('token_usage', {})
-            input_tokens_sum += token_usage.get('prompt_tokens', 0)
-            output_tokens_sum += token_usage.get('completion_tokens', 0)
+        # Collect token usage across providers
+        # OpenAI (LangChain): response_metadata.token_usage = {prompt_tokens, completion_tokens}
+        # Gemini (LangChain Google): usage_metadata may include input_token_count/output_token_count
+        # Fallback to multiple possible key names.
+        rm = getattr(m, 'response_metadata', {}) or {}
+        um = getattr(m, 'usage_metadata', {}) or {}
+
+        def _get_int(d: dict, *keys) -> int:
+            for k in keys:
+                if isinstance(d.get(k), int):
+                    return d.get(k)  # type: ignore[return-value]
+            return 0
+
+        input_tokens_sum += (
+            _get_int(rm, 'prompt_tokens', 'input_tokens', 'input_token_count', 'inputTokenCount')
+            or _get_int(um, 'prompt_tokens', 'input_tokens', 'input_token_count', 'inputTokenCount')
+        )
+        output_tokens_sum += (
+            _get_int(rm, 'completion_tokens', 'output_tokens', 'output_token_count', 'outputTokenCount')
+            or _get_int(um, 'completion_tokens', 'output_tokens', 'output_token_count', 'outputTokenCount')
+        )
 
     print("\n" + "=" * 50 + "\n")
     print(f"Total input tokens: {input_tokens_sum}")

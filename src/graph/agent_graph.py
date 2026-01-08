@@ -41,7 +41,6 @@ def configure_llm_with_tools(model_name: str) -> tuple:
         # Use Google Gemini
         _set_env("GOOGLE_API_KEY")
         from langchain_google_genai import ChatGoogleGenerativeAI
-
         llm = ChatGoogleGenerativeAI(model=model_name)
     else:
         # Default to OpenAI
@@ -50,7 +49,12 @@ def configure_llm_with_tools(model_name: str) -> tuple:
 
         llm = ChatOpenAI(model_name=model_name)
 
-    llm = llm.bind_tools(tools)
+    # Encourage tool usage across providers
+    try:
+        llm = llm.bind_tools(tools, tool_choice="any")
+    except Exception:
+        # Fallback for providers that don't support tool_choice param
+        llm = llm.bind_tools(tools)
     return llm, tools
 
 

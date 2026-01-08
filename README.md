@@ -10,6 +10,10 @@ This repository hosts the code for an AI Agent designed to automatically create 
 - Generates an interactive flow chart depicting module interactions.
 - Supports a wide range of programming languages through analysis tools.
 
+<img width="676" height="502" alt="image" src="https://github.com/user-attachments/assets/a5b54842-4420-460b-901a-7382bc9cd280" />
+
+
+
 ## 🚀 Installation
 
 To set up this project locally, follow these steps:
@@ -43,6 +47,8 @@ To use the AI Agent, provide it with a GitHub repository URL. The agent will ana
 # Example
 user_input = 'Can you create a Readme file for this repo https://github.com/ManrajSaini/AI-Agent-for-Readme?'
 ```
+<img width="216" height="249" alt="image" src="https://github.com/user-attachments/assets/dda0ba9b-02df-45fc-8b45-09c1de20b38d" />
+
 
 ## 📦 Technologies
 
@@ -84,7 +90,7 @@ Refer to the files within the `docs` directory for more detailed information.
 
 Thanks to the contributors who have helped in developing this project.
 
-- **Manraj Singh:** Main developer and maintainer.
+- **ManrajSaini:** Main developer and maintainer.
 
 ## 🗂️ Repository Structure
 
